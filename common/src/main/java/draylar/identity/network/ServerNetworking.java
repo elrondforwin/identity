@@ -16,7 +16,6 @@ public class ServerNetworking implements NetworkHandler {
     public static void initialize() {
         FavoritePackets.registerFavoriteRequestHandler();
         SwapPackets.registerIdentityRequestPacketHandler();
-        SwapPackets.registerIdentityRequestPacketHandler();
     }
 
     public static void registerUseAbilityPacketHandler() {

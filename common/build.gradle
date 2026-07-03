@@ -7,6 +7,12 @@ dependencies {
     modApi "dev.architectury:architectury:${rootProject.architectury_version}"
 }
 
+loom {
+    mixin {
+        useLegacyMixinAp = true
+    }
+}
+
 architectury {
     common()
 }

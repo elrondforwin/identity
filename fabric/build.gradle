@@ -17,9 +17,8 @@ configurations {
 
 repositories {
     maven {
-        url "https://maven.draylar.dev/releases"
+        url "https://jitpack.io"
     }
-
 }
 
 
@@ -32,7 +31,7 @@ dependencies {
     shadowCommon(project(path: ":common", configuration: "transformProductionFabric")) { transitive = false }
 
     // config
-    modImplementation include ("dev.draylar.omega-config:omega-config-base:1.4.0+1.20.1") {
+    modImplementation include ("com.github.Draylar.omega-config:omega-config-base:1.4.0+1.20.1") {
         exclude group: "net.fabricmc.fabric-api"
     }
 }

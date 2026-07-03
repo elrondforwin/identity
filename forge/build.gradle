@@ -1,8 +1,11 @@
 plugins {
-    id "com.github.johnrengelman.shadow" version "7.1.0"
+    id "com.github.johnrengelman.shadow" version "8.1.1"
 }
 
 loom {
+    mixin {
+        useLegacyMixinAp = true
+    }
     forge {
         mixinConfigs = [ "identity-forge.mixins.json", "identity.mixins.json" ]
     }
@@ -37,16 +40,15 @@ processResources {
     }
 }
 
+remapJar {
+    input.set shadowJar.archiveFile
+    archiveClassifier = "forge"
+}
+
 shadowJar {
     exclude "fabric.mod.json"
     configurations = [project.configurations.shadowCommon]
     archiveClassifier = "dev-shadow"
-}
-
-remapJar {
-    input.set shadowJar.archiveFile
-    dependsOn shadowJar
-    archiveClassifier = "forge"
 }
 
 jar {

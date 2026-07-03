@@ -14,7 +14,13 @@ public class IdentityForge {
     public IdentityForge() {
         new Identity().initialize();
 
-        if(Platform.getEnv().isClient()) {
+        if (Platform.getEnv().isClient()) {
+            ClientHandler.init();
+        }
+    }
+
+    private static class ClientHandler {
+        static void init() {
             new IdentityForgeClient();
         }
     }

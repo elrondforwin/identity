@@ -61,23 +61,33 @@ public abstract class LivingEntityMixin extends Entity implements NearbySongAcce
         }
     }
 
-    @Redirect(
+    @Unique
+    private int identity$airBeforeBaseTick;
+
+    @Inject(
             method = "baseTick",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;setAir(I)V", ordinal = 2)
+            at = @At("HEAD")
     )
-    private void cancelAirIncrement(LivingEntity livingEntity, int air) {
-        // Aquatic creatures should not regenerate breath on land
+    private void cancelAirIncrementHead(CallbackInfo ci) {
         if ((Object) this instanceof PlayerEntity player) {
             LivingEntity identity = PlayerIdentity.getIdentity(player);
 
-            if (identity != null) {
-                if (Identity.isAquatic(identity)) {
-                    return;
-                }
+            if (identity != null && Identity.isAquatic(identity)) {
+                this.identity$airBeforeBaseTick = this.getAir();
+            } else {
+                this.identity$airBeforeBaseTick = -1;
             }
         }
+    }
 
-        this.setAir(this.getNextAirOnLand(this.getAir()));
+    @Inject(
+            method = "baseTick",
+            at = @At("RETURN")
+    )
+    private void cancelAirIncrementTail(CallbackInfo ci) {
+        if (this.identity$airBeforeBaseTick >= 0) {
+            this.setAir(this.identity$airBeforeBaseTick);
+        }
     }
 
     @Redirect(
